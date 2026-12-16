@@ -4,7 +4,7 @@
 
 import AuthForm from "@/app/components/auth/AuthForm";
 import { useAuth } from "@/app/context/AuthContext";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 
