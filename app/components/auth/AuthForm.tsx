@@ -78,7 +78,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
   };
 
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-md text-white">
 
       <div className="mb-8 text-center">
         <h1 className="text-4xl font-bold tracking-tight">
