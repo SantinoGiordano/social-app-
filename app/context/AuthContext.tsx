@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -10,10 +9,10 @@ import {
 } from "react";
 
 import {
-  AuthUser,
-  loginUser,
-  registerUser,
-} from "@/lib/api";
+     AuthUser, 
+     loginUser, 
+     registerUser 
+} from "../lib/api";
 
 interface AuthContextType {
   user: AuthUser | null;
@@ -26,15 +25,13 @@ interface AuthContextType {
   register: (
     username: string,
     email: string,
-    password: string
+    password: string,
   ) => Promise<void>;
 
   logout: () => void;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(
-  undefined
-);
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
@@ -48,6 +45,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const savedUser = localStorage.getItem("auth_user");
 
       if (savedToken && savedUser) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setToken(savedToken);
         setUser(JSON.parse(savedUser));
       }
@@ -79,13 +77,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const register = async (
     username: string,
     email: string,
-    password: string
+    password: string,
   ) => {
-    const response = await registerUser(
-      username,
-      email,
-      password
-    );
+    const response = await registerUser(username, email, password);
 
     saveAuth(response.token, response.user);
   };
@@ -121,9 +115,7 @@ export function useAuth() {
   const context = useContext(AuthContext);
 
   if (!context) {
-    throw new Error(
-      "useAuth must be used inside AuthProvider"
-    );
+    throw new Error("useAuth must be used inside AuthProvider");
   }
 
   return context;

@@ -1,10 +1,14 @@
 
 "use client";
 
-import AuthForm from "@/app/components/auth/authform";
+
+import AuthForm from "@/app/components/auth/AuthForm";
 import { useAuth } from "@/app/context/AuthContext";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 import { useEffect } from "react";
+
+
+
 
 export default function RegisterPage() {
   const { isAuthenticated, loading } = useAuth();
