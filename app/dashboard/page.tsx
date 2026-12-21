@@ -53,7 +53,7 @@ export default function DashboardPage() {
 
         <div className="rounded-2xl border border-gray-800 bg-gray-900 p-8">
 
-          <h2 className="text-3xl font-bold">
+          <h2 className="text-white  text-3xl font-bold">
             Welcome, {user.username}!
           </h2>
 
@@ -64,28 +64,28 @@ export default function DashboardPage() {
           <div className="mt-8 space-y-4">
 
             <div className="rounded-lg bg-gray-950 p-4">
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-white ">
                 User ID
               </p>
-              <p className="mt-1 break-all font-medium">
+              <p className="text-gray-400 mt-1 break-all font-medium">
                 {user.id}
               </p>
             </div>
 
             <div className="rounded-lg bg-gray-950 p-4">
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-white ">
                 Username
               </p>
-              <p className="mt-1 font-medium">
+              <p className="text-gray-400 mt-1 font-medium">
                 {user.username}
               </p>
             </div>
 
             <div className="rounded-lg bg-gray-950 p-4">
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-white ">
                 Email
               </p>
-              <p className="mt-1 font-medium">
+              <p className="text-gray-400 mt-1 font-medium">
                 {user.email}
               </p>
             </div>
