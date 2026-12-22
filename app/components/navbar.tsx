@@ -6,8 +6,8 @@ import { usePathname } from "next/navigation";
 import {
   MessageCircle,
   Search,
-  Bell,
   User,
+  Users,
 } from "lucide-react";
 
 const navItems = [
@@ -22,15 +22,16 @@ const navItems = [
     icon: Search,
   },
   {
-    name: "Notifications",
-    href: "/notifications",
-    icon: Bell,
-  },
+  name: "Friends",
+  href: "/friends",
+  icon: Users,
+},
   {
     name: "Profile",
-    href: "/profile",
+    href: "/dashboard",
     icon: User,
   },
+
 ];
 
 export default function NavBar() {
