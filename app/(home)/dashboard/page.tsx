@@ -4,7 +4,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../../context/AuthContext";
 
 export default function DashboardPage() {
   const { user, logout, loading, isAuthenticated } = useAuth();
