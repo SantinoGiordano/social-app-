@@ -16,7 +16,7 @@ export default function RegisterPage() {
 
   useEffect(() => {
     if (!loading && isAuthenticated) {
-      router.replace("/dashboard");
+      router.replace("/homePage");
     }
   }, [loading, isAuthenticated, router]);
 
