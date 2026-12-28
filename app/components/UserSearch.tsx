@@ -152,34 +152,31 @@ export default function UserSearch() {
             </p>
 
             {users.map((user) => (
-              <Link
+              <div
                 key={user.id}
-                href={`/profile/${user.id}`}
-                className="flex items-center gap-4 p-4 rounded-xl border border-gray-100 bg-white hover:bg-gray-50 hover:border-gray-200 transition-all"
+                className="flex items-center gap-4 p-4 rounded-xl border border-gray-100 bg-white"
               >
-                {/* Avatar Placeholder */}
-                <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
-                  <User size={24} />
-                </div>
-
-                {/* Username */}
-                <div className="flex-1 min-w-0">
-                  <p className="font-semibold text-gray-900 truncate">
-                    {user.username}
-                  </p>
-
-                  <p className="text-sm text-gray-400">View profile</p>
-                </div>
-
-                <span className="text-gray-400 text-xl">→</span>
-                <div className="flex items-center justify-between p-3 border-b">
-                  <div>
-                    <p className="font-semibold">{user.username}</p>
+                <Link
+                  href={`/profile/${user.id}`}
+                  className="flex flex-1 items-center gap-4 min-w-0 hover:text-blue-600 transition-all"
+                >
+                  <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                    <User size={24} />
                   </div>
 
-                  <SubscribeButton userId={user.id} />
-                </div>
-              </Link>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-gray-900 truncate">
+                      {user.username}
+                    </p>
+
+                    <p className="text-sm text-gray-400">View profile</p>
+                  </div>
+
+                  <span className="text-gray-400 text-xl">→</span>
+                </Link>
+
+                <SubscribeButton userId={user.id} />
+              </div>
             ))}
           </div>
         )}
