@@ -39,7 +39,7 @@ export default function SubscriptionStats({ userId }: Props) {
   }, [userId]);
 
   return (
-    <div className="flex items-center gap-6">
+    <div className="flex items-center gap-6 text-white">
       <div>
         <span className="font-bold">{counts.subscribers}</span>
         <span className="text-gray-500 ml-1">Subscribers</span>
