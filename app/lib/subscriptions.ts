@@ -122,20 +122,41 @@ export async function getSubscriptionCounts(
 }
 
 // CHECK SUBSCRIPTION STATUS
-export async function checkSubscription(userId: string) {
-  const response = await fetch(
-    `${API_URL}/api/subscriptions/status/${userId}`,
-    {
-      headers: getHeaders(),
-      cache: "no-store",
+
+export async function checkSubscription(
+  userId: string
+): Promise<boolean> {
+
+  try {
+    const response = await fetch(
+      `${API_URL}/api/subscriptions/status/${userId}`,
+      {
+        method: "GET",
+        headers: getHeaders(),
+        cache: "no-store",
+      }
+    );
+
+    // Handle unauthorized users.
+    if (response.status === 401) {
+      throw new Error("Please log in to continue.");
     }
-  );
 
-  const data = await response.json();
+    // Handle missing routes.
+    if (response.status === 404) {
+      throw new Error("Subscription endpoint not found.");
+    }
 
-  if (!response.ok) {
-    throw new Error(data.message || "Could not check subscription");
+    if (!response.ok) {
+      throw new Error("Unable to check subscription.");
+    }
+
+    const data = await response.json();
+
+    return data.subscribed === true;
+
+  } catch (error) {
+    console.error("Subscription check failed:", error);
+    throw error;
   }
-
-  return data.subscribed as boolean;
 }
