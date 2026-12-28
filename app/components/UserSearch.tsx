@@ -1,9 +1,9 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Search, User, Loader2, X } from "lucide-react";
+import SubscribeButton from "./SubscribeButton";
 
 interface SearchUser {
   id: string;
@@ -41,8 +41,7 @@ export default function UserSearch() {
         }
 
         const API_URL =
-          process.env.NEXT_PUBLIC_API_URL ||
-          "http://localhost:8080";
+          process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
         const response = await fetch(
           `${API_URL}/api/users/search?username=${encodeURIComponent(searchUsername)}`,
@@ -51,7 +50,7 @@ export default function UserSearch() {
             headers: {
               Authorization: `Bearer ${token}`,
             },
-          }
+          },
         );
 
         if (!response.ok) {
@@ -67,9 +66,7 @@ export default function UserSearch() {
         if (!cancelled) {
           setUsers([]);
           setError(
-            err instanceof Error
-              ? err.message
-              : "Something went wrong."
+            err instanceof Error ? err.message : "Something went wrong.",
           );
         }
       } finally {
@@ -87,12 +84,9 @@ export default function UserSearch() {
 
   return (
     <div className="w-full max-w-2xl mx-auto">
-
       {/* Search Header */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">
-          Find People
-        </h1>
+        <h1 className="text-2xl font-bold text-gray-900">Find People</h1>
 
         <p className="text-sm text-gray-500 mt-1">
           Search for people by their username.
@@ -101,7 +95,6 @@ export default function UserSearch() {
 
       {/* Search Input */}
       <div className="relative">
-
         <Search
           size={20}
           className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
@@ -124,12 +117,10 @@ export default function UserSearch() {
             <X size={20} />
           </button>
         )}
-
       </div>
 
       {/* Search Results */}
       <div className="mt-5">
-
         {username.trim().length < 2 && (
           <p className="text-sm text-gray-400 text-center py-8">
             Enter at least 2 characters to search.
@@ -144,23 +135,18 @@ export default function UserSearch() {
         )}
 
         {!loading && error && (
-          <p className="text-center text-red-500 py-6">
-            {error}
-          </p>
+          <p className="text-center text-red-500 py-6">{error}</p>
         )}
 
         {!loading &&
           !error &&
           username.trim().length >= 2 &&
           users.length === 0 && (
-            <p className="text-center text-gray-400 py-8">
-              No accounts found.
-            </p>
+            <p className="text-center text-gray-400 py-8">No accounts found.</p>
           )}
 
         {!loading && users.length > 0 && (
           <div className="space-y-2">
-
             <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
               People ({users.length})
             </p>
@@ -171,7 +157,6 @@ export default function UserSearch() {
                 href={`/profile/${user.id}`}
                 className="flex items-center gap-4 p-4 rounded-xl border border-gray-100 bg-white hover:bg-gray-50 hover:border-gray-200 transition-all"
               >
-
                 {/* Avatar Placeholder */}
                 <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
                   <User size={24} />
@@ -183,21 +168,21 @@ export default function UserSearch() {
                     {user.username}
                   </p>
 
-                  <p className="text-sm text-gray-400">
-                    View profile
-                  </p>
+                  <p className="text-sm text-gray-400">View profile</p>
                 </div>
 
-                <span className="text-gray-400 text-xl">
-                  →
-                </span>
+                <span className="text-gray-400 text-xl">→</span>
+                <div className="flex items-center justify-between p-3 border-b">
+                  <div>
+                    <p className="font-semibold">{user.username}</p>
+                  </div>
 
+                  <SubscribeButton userId={user.id} />
+                </div>
               </Link>
             ))}
-
           </div>
         )}
-
       </div>
     </div>
   );
